@@ -1,0 +1,51 @@
+@baseUrl = http://localhost:3000
+@projectImageId = 1
+@projectId = 1
+
+### Create project image
+POST {{baseUrl}}/project-images
+Content-Type: application/json
+
+{
+  "url": "https://example.com/images/portfolio.png",
+  "sortOrder": 0,
+  "projectId": {{projectId}}
+}
+
+### List project images
+GET {{baseUrl}}/project-images
+
+### Filter project images by URL
+GET {{baseUrl}}/project-images?url=portfolio.png
+
+### Filter project images by sort order
+GET {{baseUrl}}/project-images?sortOrder=0
+
+### Filter project images by project
+GET {{baseUrl}}/project-images?projectId={{projectId}}
+
+### Filter project images with multiple parameters
+GET {{baseUrl}}/project-images?url=portfolio.png&sortOrder=0&projectId={{projectId}}
+
+### Get project image by id
+GET {{baseUrl}}/project-images/{{projectImageId}}
+
+### Update project image
+PATCH {{baseUrl}}/project-images/{{projectImageId}}
+Content-Type: application/json
+
+{
+  "url": "https://example.com/images/portfolio-updated.png",
+  "sortOrder": 1
+}
+
+### Update only project image sort order
+PATCH {{baseUrl}}/project-images/{{projectImageId}}
+Content-Type: application/json
+
+{
+  "sortOrder": 2
+}
+
+### Delete project image by id
+DELETE {{baseUrl}}/project-images/{{projectImageId}}

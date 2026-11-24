@@ -1,5 +1,6 @@
 import { CreateProjectDto } from '@/modules/projects/dtos/create-project.dto';
 import { QueryProjectDto } from '@/modules/projects/dtos/query-project.dto';
+import { UpdateProjectDto } from '@/modules/projects/dtos/update-project.dto';
 import { ProjectsService } from '@/modules/projects/projects.service';
 import {
   Body,
@@ -36,7 +37,7 @@ export class ProjectsController {
   @Patch(':id')
   async update(
     @Param('id', ParseIntPipe) id: number,
-    @Body() project: CreateProjectDto,
+    @Body() project: UpdateProjectDto,
   ) {
     return this.projectsService.update(id, project);
   }

@@ -1,4 +1,5 @@
 import { ProjectsModule } from '@/modules/projects/project.module';
+import { ProjectImagesModule } from '@/modules/project-images/project-image.module';
 import { SimpleMiddleware } from '@/study/middlewares/simple.middleware';
 import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
 import { TypeOrmModule } from '@nestjs/typeorm';
@@ -18,6 +19,7 @@ import { AppService } from './app.service';
       synchronize: true, // Don't use synchronize: true in production; otherwise, you can lose production data.
     }),
     ProjectsModule,
+    ProjectImagesModule,
   ],
   controllers: [AppController],
   providers: [AppService],

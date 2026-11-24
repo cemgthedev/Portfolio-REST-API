@@ -2,6 +2,11 @@ jest.mock('@nestjs/typeorm', () => ({
   InjectRepository: () => () => undefined,
 }));
 
+jest.mock('@nestjs/mapped-types', () => ({
+  PartialType: (classReference: new (...args: never[]) => object) =>
+    class extends classReference {},
+}));
+
 import { STATUS } from '@/common/enums/status.enum';
 import { Project } from '@/entities/project';
 import { PROJECT_STATUS } from '@/entities/project/enums/project-status.enum';
